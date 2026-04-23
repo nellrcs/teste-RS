@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:latest
+    container_name: teste_rs_db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: teste_rs
+      MARIADB_USER: root
+      MARIADB_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: teste_rs_app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: root
+      DB_NAME: teste_rs
+      DB_DIALECT: mariadb
+      JWT_SECRET: minhasenhasupersecreta123
+      JWT_EXPIRES_IN: 1d
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: teste_rs_frontend
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    depends_on:
+      - app
+
+volumes:
+  mariadb_data:
