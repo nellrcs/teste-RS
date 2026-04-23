@@ -71,14 +71,3 @@ Consulte os arquivos de exemplo:
 
 ---
 
-## 📋 Critérios de Aceite Atendidos
-
-1. [x] **CRUD Completo:** Com validação de SKU e estoque.
-2. [x] **Paginação:** Implementada no back e front.
-3. [x] **JWT:** Proteção total de rotas.
-4. [x] **Docker:** Stack completo funcional.
-5. [x] **Qualidade de Código:** Sem segredos expostos, MVC organizado.
-6. [x] **Uso de Hooks:** `useMemo`, `useCallback` e `useContext` aplicados.
-
----
-*Desenvolvido com foco em qualidade técnica e estética visual.*
